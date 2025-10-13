@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>React Portfolio - DeWayne T. Murray</title>
+
+
+  
+    <link rel="stylesheet" href="index-styles.css">
+
+
+    <style>
+        body {
+          background-color: black;
+          color: gold;
+          text-align: center;
+        }
+        .react-component {
+          background: rgba(255, 69, 0, 0.2);
+          border: 2px solid gold;
+          border-radius: 12px;
+          padding: 20px;
+          margin: 20px auto;
+          max-width: 600px;
+        }
+        .btn-fire {
+          background: orange;
+          color: black;
+          font-weight: bold;
+          border-radius: 8px;
+          padding: 10px 20px;
+          margin-top: 10px;
+          cursor: pointer;
+          border: none;
+          transition: 0.3s;
+        }
+        .btn-fire:hover {
+          background: red;
+          color: white;
+        }
+      </style>  
+
+ <!-- React + ReactDOM via CDN -->
+ <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+ <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+ <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+</head>
+
+
+<body>
+    <header class="py-4">
+      <h1>🔥 React Portfolio 🔥</h1>
+      <p>React Components by DeWayne T. Murray</p>
+    </header>
+  
+   
+    
+ <!-- Bootstrap Navbar -->
+ <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand text-warning" href="index.html">Portfolio</a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="jsExamples.html">JavaScript Examples</a></li>
+          <li class="nav-item"><a class="nav-link" href="jsExamplesPt2.html">JavaScript-Bootstrap Examples</a></li>
+          <li class="nav-item"><a class="nav-link" href="myReact.html">React Portfolio</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+    <!-- React root element -->
+    <div id="reactRoot"></div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-3">
+      <p>© 2025 DeWayne T. Murray | 
+        <a href="tel:5028517575" class="text-warning">Call or Text: 502-851-7575</a> | 
+        <a href="mailto:dmurra7672@my.sullivan.edu" class="text-warning">Email Me</a> | 
+        <a href="https://www.linkedin.com/in/dewayne-m-04b892352" target="_blank" class="text-warning">LinkedIn</a>
+      </p>
+    </footer>
+
+.  <!-- Bootstrap Bundle with JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+ <!-- React components -->
+ <script type="text/babel">
+    // Ex 1: Simple Counter Component
+    function Counter() {
+      const [count, setCount] = React.useState(0);
+
+      return (
+        <div className="react-component">
+          <h2>🔥 Counter Component 🔥</h2>
+          <p>Current Count: {count}</p>
+          <button className="btn-fire" onClick={() => setCount(count + 1)}>Increase</button>
+          <button className="btn-fire ms-2" onClick={() => setCount(count - 1)}>Decrease</button>
+          <button className="btn-fire ms-2" onClick={() => setCount(0)}>Reset</button>
+        </div>
+      );
+    }
+
+    
+ // Example 2: Simple Color Box Component
+ function ColorBox() {
+      const [color, setColor] = React.useState('orange');
+      const colors = ['orange', 'red', 'gold', 'yellow'];
+
+      const randomColor = () => {
+        const newColor = colors[Math.floor(Math.random() * colors.length)];
+        setColor(newColor);
+      };
+
+      return (
+        <div className="react-component">
+          <h2>🎨 Random Color Box</h2>
+          <div style={{width: '200px', height: '200px', margin: '10px auto', backgroundColor: color, border: '3px solid gold'}}></div>
+          <button className="btn-fire" onClick={randomColor}>Change Color</button>
+        </div>
+      );
+    }
+
+ // Example 3: Simple Task List Component
+ function TaskList() {
+      const [tasks, setTasks] = React.useState([]);
+      const [input, setInput] = React.useState('');
+
+      const addTask = () => {
+        if (input.trim() === '') return;
+        setTasks([...tasks, input]);
+        setInput('');
+      };
+
+      const removeTask = (index) => {
+        setTasks(tasks.filter((_, i) => i !== index));
+      };
+
+      return (
+        <div className="react-component">
+          <h2>📝 Task List</h2>
+          <input type="text" value={input} onChange={e => setInput(e.target.value)} placeholder="Enter task" className="form-control mb-2"/>
+          <button className="btn-fire mb-2" onClick={addTask}>Add Task</button>
+          <ul className="list-unstyled">
+            {tasks.map((task, index) => (
+              <li key={index} onClick={() => removeTask(index)} style={{cursor: 'pointer', margin: '5px 0'}}>{task}</li>
+            ))}
+          </ul>
+        </div>
+      );
+    }
+
+      // Render all components
+      function App() {
+      return (
+        <div>
+          <Counter />
+          <ColorBox />
+          <TaskList />
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('reactRoot')).render(<App />);
+  </script>
+
+</body>
+</html>
